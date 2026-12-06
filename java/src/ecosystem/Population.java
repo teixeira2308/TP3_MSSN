@@ -113,4 +113,5 @@ public class Population {
         sums[1] /= allAnimals.size();
         return sums;
     }
+
 }

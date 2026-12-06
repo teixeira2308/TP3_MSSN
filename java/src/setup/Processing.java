@@ -12,6 +12,7 @@ import ecosystem.TestTerrainApp;
 import fractals.*;
 import physics.FallingBodyApp;
 import processing.core.PApplet;
+import marine.*;
 
 public class Processing extends PApplet {
 
@@ -19,7 +20,7 @@ public class Processing extends PApplet {
     private int lastUpdateTime;
 
     public static void main(String[] args) {
-        app = new TestTerrainApp();
+        app = new MarineApp();
         PApplet.main(Processing.class.getName());
     }
 
