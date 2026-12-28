@@ -48,6 +48,10 @@ public class Terrain extends ecosystem.Terrain {
         return bodies;
     }
 
+    public boolean isFood(PVector p) {
+        return world2Cell(p.x, p.y).getState() == MarineConstants.FOOD;
+    }
+
     public int countState(int state) {
         int n = 0;
         for (int i = 0; i < nrows; i++)

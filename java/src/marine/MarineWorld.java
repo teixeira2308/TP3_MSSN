@@ -30,6 +30,7 @@ public class MarineWorld {
         terrain.initSea(MarineConstants.PATCH_TYPE_PROB);
         for (int i = 0; i < MarineConstants.MAJORITY_ITERATIONS; i++)
             terrain.majorityRule();
+        obstacles = terrain.getObstacles();
         for (int i = 0; i < MarineConstants.SARDINE_INI; i++)
             spawn(new Sardine(randomFreePos(), p, plt, terrain), sardines);
         for (int i = 0; i < MarineConstants.TUNA_INI; i++)
@@ -64,15 +65,16 @@ public class MarineWorld {
     }
 
     private void attachEyes(Fish f) {
-        f.setEye(new Eye(f, obstacles));
+        f.setObstacleEye(new Eye(f, obstacles));
         if (f instanceof Sardine) {
             f.setMateEye(new Eye(f, sardines.getBodies()));
-            f.setThreatEye(new Eye(f, tunas.getBodies()));
+            f.setThreatEye(new TargetEye(f, tunas.getBodies()));
+            f.setFoodEye(new FoodEye(f, terrain));
         } else if (f instanceof Tuna) {
-            f.setPreyEye(new Eye(f, sardines.getBodies()));
-            f.setThreatEye(new Eye(f, sharks.getBodies()));
+            f.setPreyEye(new TargetEye(f, sardines.getBodies()));
+            f.setThreatEye(new TargetEye(f, sharks.getBodies()));
         } else {
-            f.setPreyEye(new Eye(f, tunas.getBodies()));
+            f.setPreyEye(new TargetEye(f, tunas.getBodies()));
         }
     }
 
@@ -89,11 +91,11 @@ public class MarineWorld {
         predation(sharks, tunas);
 
         for (Fish f : sardines.getFish())
-            f.consumeEnergy(dt, terrain);
+            f.energy_consumption(dt, terrain);
         for (Fish f : tunas.getFish())
-            f.consumeEnergy(dt, terrain);
+            f.energy_consumption(dt, terrain);
         for (Fish f : sharks.getFish())
-            f.consumeEnergy(dt, terrain);
+            f.energy_consumption(dt, terrain);
 
         sardines.removeDead();
         tunas.removeDead();

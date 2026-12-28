@@ -15,10 +15,12 @@ public class MarineConstants {
     public static int FOOD = WorldConstants.PatchType.FOOD.ordinal();
 
     public static float ROCK_DAMAGE = 30f;
+    public static float AVOID_DISTANCE = 0.8f;   // distancia a que um animal reage a um recife no seu caminho
+    public static float ROCK_MARGIN = 0.25f;     // folga ao lado do corpo (meia celula ~0.17)
     public static float ENERGY_FROM_PLANKTON = 4f;
     public static final boolean MUTATE = true;
 
     public static int SARDINE_INI = 80, SARDINE_MAX = 400;
-    public static int TUNA_INI = 8, TUNA_MAX = 60;
-    public static int SHARK_INI = 2, SHARK_MAX = 15;
+    public static int TUNA_INI = 8, TUNA_MAX = 20;
+    public static int SHARK_INI = 2, SHARK_MAX = 4;
 }

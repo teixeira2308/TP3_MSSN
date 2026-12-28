@@ -11,7 +11,7 @@ public class Evade extends Behavior {
     @Override
     public PVector getDesiredVelocity(Boid me) {
         Body bodyTarget = me.eye.target;
-        PVector d = bodyTarget.getVel().mult(me.dna.deltaTPursuit);
+        PVector d = bodyTarget.getVel().copy().mult(me.dna.deltaTPursuit);
         PVector target = PVector.add(bodyTarget.getPos(), d);
         PVector vd = PVector.sub(target, me.getPos());
         return vd.mult(-1);
